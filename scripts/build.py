@@ -306,6 +306,35 @@ def alternates(path):
     return SITE + base, SITE + "/en" + base
 
 
+GA_ID = "G-XG4BH800J0"  # 회사 공용 GA4 속성 (측정 ID 는 이 하나뿐)
+# 개인정보처리방침·이용약관 페이지에도 gtag 를 넣을지는 Davy 결정 대기 중이다. 처리방침은 지금 「분석 없음」이라
+# 넣으면 문구와 어긋난다. 결정되면 True 로 바꾸고 방침 문구를 함께 고친다(문구는 이 파일에서 건드리지 않았다).
+ANALYTICS_ON_LEGAL = False
+
+
+def is_legal_path(path):
+    return path.rstrip("/").endswith(("/privacy", "/terms"))
+
+
+def gtag_snippet(path):
+    """GA4 snippet for <head>. Loaded and sent only when the host is not 127.0.0.1 / localhost."""
+    if is_legal_path(path) and not ANALYTICS_ON_LEGAL:
+        return ""
+    return (
+        "<script>\n"
+        "if (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {\n"
+        "  var s = document.createElement('script'); s.async = true;\n"
+        f"  s.src = 'https://www.googletagmanager.com/gtag/js?id={GA_ID}';\n"
+        "  document.head.appendChild(s);\n"
+        "  window.dataLayer = window.dataLayer || [];\n"
+        "  window.gtag = function () { dataLayer.push(arguments); };\n"
+        "  gtag('js', new Date());\n"
+        f"  gtag('config', '{GA_ID}');\n"
+        "}\n"
+        "</script>\n"
+    )
+
+
 def head(lang, title, desc, path, og_img="/assets/img/icon.svg", extra=""):
     canonical = SITE + path
     ko_url, en_url = alternates(path)
@@ -327,7 +356,7 @@ def head(lang, title, desc, path, og_img="/assets/img/icon.svg", extra=""):
 <meta property="og:image" content="{SITE}{og_img}">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/mongsil.css?v={CSS_V}">
-{extra}</head>
+{gtag_snippet(path)}{extra}</head>
 """
 
 

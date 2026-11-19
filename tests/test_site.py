@@ -260,5 +260,39 @@ class SeoTest(unittest.TestCase):
         self.assertEqual((ROOT / "llms.txt").read_text(encoding="utf-8"), build.llms_txt())
 
 
+class GtagTest(unittest.TestCase):
+    """GA4: every public page (except privacy/terms while ANALYTICS_ON_LEGAL is off) loads gtag with the one
+    measurement ID, and the snippet does nothing on 127.0.0.1 / localhost. Same method as idle-rest's coverage test."""
+
+    def test_every_non_legal_page_has_gtag_with_the_one_id(self):
+        for file, path in build.public_pages():
+            if build.is_legal_path(path) and not build.ANALYTICS_ON_LEGAL:
+                continue
+            with self.subTest(page=file):
+                text = (ROOT / file).read_text(encoding="utf-8")
+                self.assertIn("googletagmanager.com/gtag/js", text)
+                self.assertIn(f"gtag('config', '{build.GA_ID}')", text)
+                self.assertEqual(set(re.findall(r"G-[A-Z0-9]{8,}", text)), {build.GA_ID})
+
+    def test_gtag_is_skipped_on_localhost_and_loopback(self):
+        for file, path in build.public_pages():
+            if build.is_legal_path(path) and not build.ANALYTICS_ON_LEGAL:
+                continue
+            with self.subTest(page=file):
+                text = (ROOT / file).read_text(encoding="utf-8")
+                self.assertIn("location.hostname !== '127.0.0.1'", text)
+                self.assertIn("location.hostname !== 'localhost'", text)
+                # the library script is injected inside the same guard, so it is not loaded locally either
+                guard = text.index("location.hostname !== '127.0.0.1'")
+                self.assertLess(guard, text.index("googletagmanager.com/gtag/js"))
+
+    def test_legal_pages_stay_tag_free_until_davy_decides(self):
+        # 처리방침·약관은 「분석 없음」 문구라 Davy 결정 전에는 gtag 를 넣지 않는다.
+        self.assertFalse(build.ANALYTICS_ON_LEGAL, "flip only after Davy decides and the policy text is updated")
+        for rel in LEGAL_PAGES:
+            with self.subTest(page=rel):
+                self.assertNotIn("googletagmanager", (ROOT / rel).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
