@@ -530,26 +530,7 @@ class PublisherTest(unittest.TestCase):
         self.assertEqual(self.commits(), before)
         self.assertTrue((q / "00-bad-post").is_dir())
         self.assertTrue((q / self.QUEUE_ITEM).is_dir())
-
-    def test_all_bad_exits_6_even_with_check_errors(self):
-        """모두 불량 → check.sh 실패 여부와 상관없이 exit 6."""
-        q = self.fresh_queue()
-        for item in q.iterdir():
-            if item.is_dir() and item.name != self.QUEUE_ITEM:
-                ko = item / "ko.md"
-                if ko.is_file():
-                    ko.unlink()
-        bad_folder = q / "00-bad-post"
-        bad_folder.mkdir()
-        (bad_folder / "ko.md").write_text("---\ntitle: Bad Post\ndesc: Bad\n---\n\nBad content.\n", encoding="utf-8")
-        good_folder = q / self.QUEUE_ITEM
-        self.add_reviewed_test_editions(good_folder)
-        (good_folder / "ko.md").unlink()
-        before = self.commits()
-        r = self.publish(q)
-        self.assertEqual(r.returncode, 6, r.stdout + r.stderr)
-        self.assertIn("ALL_BAD", r.stderr)
-        self.assertEqual(self.commits(), before)
+        self.assertEqual(self.status(), "")
 
     def test_reviewed_post_publishes_every_edition_with_alternates(self):
         q = self.fresh_queue()
@@ -587,6 +568,28 @@ class PublisherTest(unittest.TestCase):
         self.assertEqual(self.status(), "")
         self.assertTrue((q / self.QUEUE_ITEM / "ko.md").is_file())
         self.assertFalse((q / ".published").exists())
+        self.assertFalse((self.tmp / "skipped.log").exists())
+
+    def test_dry_run_bad_post_does_not_write_skipped_log(self):
+        q = self.fresh_queue()
+        for item in q.iterdir():
+            if item.is_dir() and item.name != self.QUEUE_ITEM and item.name != ".published":
+                shutil.rmtree(item)
+        (q / self.QUEUE_ITEM / "ko.md").unlink()
+        r = self.publish(q, "--dry-run")
+        self.assertEqual(r.returncode, 6, r.stdout + r.stderr)
+        self.assertIn("SKIPPED", r.stderr)
+        self.assertFalse((self.tmp / "skipped.log").exists())
+        self.assertEqual(self.status(), "")
+
+    def test_import_error_is_environment_error_not_skipped_post(self):
+        q = self.fresh_queue()
+        (self.repo / "scripts" / "journal_md.py").unlink()
+        r = self.publish(q, "--dry-run")
+        self.assertEqual(r.returncode, 6, r.stdout + r.stderr)
+        self.assertIn("환경 오류", r.stderr)
+        self.assertNotIn("SKIPPED", r.stderr)
+        self.assertFalse((self.tmp / "skipped.log").exists())
 
     def test_dirty_tree_exits_4_and_keeps_queue(self):
         q = self.fresh_queue()
@@ -634,6 +637,23 @@ class PublisherTest(unittest.TestCase):
         self.assertEqual(self.commits(), before)
         self.assertTrue((q / self.QUEUE_ITEM).is_dir())
         self.assertFalse((self.repo / "content" / "journal" / self.SLUG).exists())
+
+    def test_pull_failure_precedes_bad_queue_validation(self):
+        self.git(self.repo, "commit", "-q", "--allow-empty", "-m", "local only")
+        other = self.tmp / "other"
+        self.git(self.tmp, "clone", "-q", str(self.origin), str(other))
+        self.git(other, "config", "user.email", "test@example.invalid")
+        self.git(other, "config", "user.name", "test")
+        (other / "remote.txt").write_text("remote\n", encoding="utf-8")
+        self.git(other, "add", "-A")
+        self.git(other, "commit", "-q", "-m", "remote only")
+        self.git(other, "push", "-q", "origin", "main")
+        q = self.fresh_queue()
+        (q / self.QUEUE_ITEM / "ko.md").unlink()
+        r = self.publish(q)
+        self.assertEqual(r.returncode, 7, r.stdout + r.stderr)
+        self.assertNotIn("SKIPPED", r.stderr)
+        self.assertFalse((self.tmp / "skipped.log").exists())
 
     def test_no_push_when_env_unset(self):
         q = self.fresh_queue()
@@ -789,6 +809,14 @@ class CheckQueueTest(unittest.TestCase):
     def test_check_queue_empty(self):
         q = self.tmp / "q-empty"
         q.mkdir()
+        r = subprocess.run(
+            [sys.executable, "ops/check_queue.py", "--queue", str(q)],
+            text=True, capture_output=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("EMPTY", r.stderr)
+
+    def test_check_queue_missing_directory_exits_2(self):
+        q = self.tmp / "missing"
         r = subprocess.run(
             [sys.executable, "ops/check_queue.py", "--queue", str(q)],
             text=True, capture_output=True, cwd=ROOT)
