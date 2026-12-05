@@ -38,10 +38,12 @@ def next_folder(queue):
     return names[0] if names else None
 
 
-def log_skipped(slug, reason):
-    """건너뛴 사유를 stderr 와 로그 파일에 남긴다."""
+def log_skipped(slug, reason, dry_run=False):
+    """건너뛴 사유를 stderr 에, 실발행이면 로그 파일에도 남긴다."""
     msg = f"SKIPPED {slug}: {reason}\n"
     print(msg.strip(), file=sys.stderr)
+    if dry_run:
+        return
     try:
         os.makedirs(os.path.dirname(SKIPPED_LOG), exist_ok=True)
         with open(SKIPPED_LOG, "a", encoding="utf-8") as f:
@@ -124,9 +126,8 @@ def main():
                     help="쓰지 않고 첫 글·예정 시각·만들 파일만 보여 준다(시험용)")
     a = ap.parse_args()
 
-    # 큐 비었음 체크
-    name = next_folder(a.queue)
-    if not name:
+    # 빈 큐는 git/pull 이전에 빠르게 알린다.
+    if not next_folder(a.queue):
         print("STOCK_ALERT: mongsil 저널 큐가 비었다", file=sys.stderr)
         return 3
 
@@ -142,52 +143,45 @@ def main():
         print("STOCK_ALERT: mongsil 저널 큐가 비었다", file=sys.stderr)
         return 3
 
-    # 첫 글부터 순서대로 검사 — 형식 맞는 첫 글만 발행
-    valid_folder = None
-    valid_texts = None
+    def select_valid_post(dry_run=False):
+        for candidate_name in queue_names:
+            candidate_folder = os.path.join(queue, candidate_name)
+            try:
+                return candidate_name, candidate_folder, editions(candidate_folder), None
+            except ImportError as e:
+                return None, None, None, e
+            except (ValueError, OSError) as e:
+                slug = candidate_name.split("-", 1)[1] if "-" in candidate_name else candidate_name
+                log_skipped(slug, str(e), dry_run=dry_run)
+        return None, None, None, None
 
-    for idx, candidate_name in enumerate(queue_names):
-        candidate_folder = os.path.join(queue, candidate_name)
-        try:
-            texts = editions(candidate_folder)
-            valid_folder = candidate_folder
-            valid_texts = texts
-            # 첫 글이 유효하면 바로 종료
-            if idx == 0:
-                break
-            # 첫 글이 아니고 유효하면 — 첫 글은 건너뛰고 이 글 발행
-            break
-        except (ValueError, OSError, ImportError) as e:
-            slug = candidate_name.split("-", 1)[1] if "-" in candidate_name else candidate_name
-            log_skipped(slug, str(e))
-
-    if valid_folder is None:
-        # 모든 글이 불량
-        print("ALL_BAD: mongsil 저널 큐의 모든 글이 형식 오류", file=sys.stderr)
-        return 6
-
-    name = os.path.basename(valid_folder)
-    folder = valid_folder
-
-    if not a.dry_run:
-        if not (a.date and a.time):
-            ap.error("실제 발행에는 --date 와 --time 이 필요하다")
-        if sh("git", "rev-parse", "--abbrev-ref", "HEAD") != "main" or sh("git", "status", "--porcelain"):
-            print("main 브랜치가 아니거나 작업 트리가 깨끗하지 않아 발행하지 않는다", file=sys.stderr)
-            return 4
-        if not pull():
-            print("STOP: origin/main 을 ff-only 로 맞추지 못해 발행하지 않는다(커밋 없음, 큐 그대로)", file=sys.stderr)
-            return 7
-        kit_lock.ensure_for_publish()
-    try:
-        texts = editions(folder)
-    except (ValueError, OSError, ImportError) as e:
-        print(f"글 형식 오류: {e}", file=sys.stderr)
-        return 6
     if a.dry_run:
+        name, folder, valid_texts, error = select_valid_post(dry_run=True)
+        if error:
+            print(f"환경 오류: 저널 형식 검사 모듈을 불러오지 못함: {error}", file=sys.stderr)
+            return 6
+        if name is None:
+            print("ALL_BAD: mongsil 저널 큐의 모든 글이 형식 오류", file=sys.stderr)
+            return 6
         today = datetime.datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y-%m-%d")
         return dry_run(name, valid_texts, a.date or today, a.time)
 
+    if not (a.date and a.time):
+        ap.error("실제 발행에는 --date 와 --time 이 필요하다")
+    if sh("git", "rev-parse", "--abbrev-ref", "HEAD") != "main" or sh("git", "status", "--porcelain"):
+        print("main 브랜치가 아니거나 작업 트리가 깨끗하지 않아 발행하지 않는다", file=sys.stderr)
+        return 4
+    if not pull():
+        print("STOP: origin/main 을 ff-only 로 맞추지 못해 발행하지 않는다(커밋 없음, 큐 그대로)", file=sys.stderr)
+        return 7
+    kit_lock.ensure_for_publish()
+    name, folder, valid_texts, error = select_valid_post()
+    if error:
+        print(f"환경 오류: 저널 형식 검사 모듈을 불러오지 못함: {error}", file=sys.stderr)
+        return 6
+    if name is None:
+        print("ALL_BAD: mongsil 저널 큐의 모든 글이 형식 오류", file=sys.stderr)
+        return 6
     slug = name.split("-", 1)[1]
     dst = f"content/journal/{slug}"
     pages = [f"{lang + '/' if lang != 'ko' else ''}journal/{slug}" for lang in valid_texts]

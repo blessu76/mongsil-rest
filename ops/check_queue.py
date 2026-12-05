@@ -18,9 +18,9 @@ from journal_md import read_editions  # noqa: E402
 
 
 def check_queue(queue_dir):
-    """큐 폴더를 돌아 모든 글의 형식을 검사한다. (정상, 불량) 리스트 반환."""
+    """큐 폴더별 {folder, status, error?} 결과 목록을 반환한다."""
     if not os.path.isdir(queue_dir):
-        return [], [{"folder": queue_dir, "error": "큐 디렉토리가 없음"}]
+        return []
 
     names = sorted(n for n in os.listdir(queue_dir)
                    if re.fullmatch(r"\d+-[a-z0-9]+(?:-[a-z0-9]+)*", n)
