@@ -9,7 +9,9 @@ push 는 기본 꺼짐(MONGSIL_PUSH=1 일 때만), commit 뒤 별도 단계로 �
 
 --dry-run: 아무것도 쓰지 않는다(파일·git·큐 모두). 첫 글·예정 시각·만들 파일만 보여 준다.
 종료 코드: 0 발행(또는 dry-run 성공; push 거절·실패 포함) · 3 큐 비었음(STOCK_ALERT) · 4 작업 트리 불안정 ·
-5 build/check 실패 · 6 글 형식 오류 · 7 pull --ff-only 실패(커밋 없음, 큐 그대로).
+5 build/check 실패 · 6 글 형식 오류(전부 불량) · 7 pull --ff-only 실패(커밋 없음, 큐 그대로).
+
+형식 불량 글은 큐에 그대로 두고 건너뛴다. 건너뛴 사유는 stderr 와 ~/.ipe/logs/skipped.log 에 남긴다.
 """
 import argparse
 import datetime
@@ -25,6 +27,7 @@ import kit_lock  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PUSH_TIMEOUT = 60  # 초. 네트워크가 멎어도 틱이 멈추지 않게 한다.
+SKIPPED_LOG = os.environ.get("MONGSIL_SKIPPED_LOG", os.path.expanduser("~/.ipe/logs/skipped.log"))
 
 
 def next_folder(queue):
@@ -33,6 +36,18 @@ def next_folder(queue):
     names = sorted(n for n in os.listdir(queue)
                    if re.fullmatch(r"\d+-[a-z0-9]+(?:-[a-z0-9]+)*", n) and os.path.isdir(os.path.join(queue, n)))
     return names[0] if names else None
+
+
+def log_skipped(slug, reason):
+    """건너뛴 사유를 stderr 와 로그 파일에 남긴다."""
+    msg = f"SKIPPED {slug}: {reason}\n"
+    print(msg.strip(), file=sys.stderr)
+    try:
+        os.makedirs(os.path.dirname(SKIPPED_LOG), exist_ok=True)
+        with open(SKIPPED_LOG, "a", encoding="utf-8") as f:
+            f.write(f"{datetime.datetime.now(ZoneInfo('Asia/Seoul')).isoformat()} {msg}")
+    except OSError:
+        pass
 
 
 def stamp(text, date, hhmm):
@@ -108,11 +123,52 @@ def main():
     ap.add_argument("--dry-run", action="store_true",
                     help="쓰지 않고 첫 글·예정 시각·만들 파일만 보여 준다(시험용)")
     a = ap.parse_args()
+
+    # 큐 비었음 체크
     name = next_folder(a.queue)
     if not name:
         print("STOCK_ALERT: mongsil 저널 큐가 비었다", file=sys.stderr)
         return 3
-    folder = os.path.join(a.queue, name)
+
+    # 큐 전체를 돌아 형식 맞는 첫 글 찾기
+    queue_names = []
+    queue = a.queue
+    if os.path.isdir(queue):
+        queue_names = sorted(n for n in os.listdir(queue)
+                             if re.fullmatch(r"\d+-[a-z0-9]+(?:-[a-z0-9]+)*", n)
+                             and os.path.isdir(os.path.join(queue, n)))
+
+    if not queue_names:
+        print("STOCK_ALERT: mongsil 저널 큐가 비었다", file=sys.stderr)
+        return 3
+
+    # 첫 글부터 순서대로 검사 — 형식 맞는 첫 글만 발행
+    valid_folder = None
+    valid_texts = None
+
+    for idx, candidate_name in enumerate(queue_names):
+        candidate_folder = os.path.join(queue, candidate_name)
+        try:
+            texts = editions(candidate_folder)
+            valid_folder = candidate_folder
+            valid_texts = texts
+            # 첫 글이 유효하면 바로 종료
+            if idx == 0:
+                break
+            # 첫 글이 아니고 유효하면 — 첫 글은 건너뛰고 이 글 발행
+            break
+        except (ValueError, OSError, ImportError) as e:
+            slug = candidate_name.split("-", 1)[1] if "-" in candidate_name else candidate_name
+            log_skipped(slug, str(e))
+
+    if valid_folder is None:
+        # 모든 글이 불량
+        print("ALL_BAD: mongsil 저널 큐의 모든 글이 형식 오류", file=sys.stderr)
+        return 6
+
+    name = os.path.basename(valid_folder)
+    folder = valid_folder
+
     if not a.dry_run:
         if not (a.date and a.time):
             ap.error("실제 발행에는 --date 와 --time 이 필요하다")
@@ -130,15 +186,15 @@ def main():
         return 6
     if a.dry_run:
         today = datetime.datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y-%m-%d")
-        return dry_run(name, texts, a.date or today, a.time)
+        return dry_run(name, valid_texts, a.date or today, a.time)
 
     slug = name.split("-", 1)[1]
     dst = f"content/journal/{slug}"
-    pages = [f"{lang + '/' if lang != 'ko' else ''}journal/{slug}" for lang in texts]
+    pages = [f"{lang + '/' if lang != 'ko' else ''}journal/{slug}" for lang in valid_texts]
     env = {**os.environ, "MONGSIL_NESTED": "1"}  # check.sh 의 시험이 발행 시험을 또 돌리지 않게 한다
     try:
         os.makedirs(os.path.join(REPO, dst), exist_ok=True)
-        for lang, (text, _, _) in texts.items():
+        for lang, (text, _, _) in valid_texts.items():
             with open(os.path.join(REPO, dst, lang + ".md"), "w", encoding="utf-8") as f:
                 f.write(stamp(text, a.date, a.time))
         sh("python3", "scripts/build.py")

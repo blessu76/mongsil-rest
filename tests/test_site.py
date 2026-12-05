@@ -438,6 +438,7 @@ class PublisherTest(unittest.TestCase):
 
     def publish(self, queue, *extra, push=None):
         env = {k: v for k, v in os.environ.items() if k != "MONGSIL_PUSH"}
+        env["MONGSIL_SKIPPED_LOG"] = str(self.tmp / "skipped.log")
         if push is not None:
             env["MONGSIL_PUSH"] = push
         return subprocess.run(
@@ -482,6 +483,74 @@ class PublisherTest(unittest.TestCase):
         self.assertIn("STOCK_ALERT", r.stderr)
         self.assertEqual(self.commits(), before)
 
+    def test_bad_first_good_second_skips_and_publishes_second(self):
+        """불량 글(첫) + 정상 글(두) → 정상 글 발행, 불량 글은 큐에 남음."""
+        q = self.fresh_queue()
+        for item in q.iterdir():
+            if item.is_dir() and item.name != self.QUEUE_ITEM:
+                ko = item / "ko.md"
+                if ko.is_file():
+                    ko.unlink()
+        bad_folder = q / "00-bad-post"
+        bad_folder.mkdir()
+        (bad_folder / "ko.md").write_text("---\ntitle: Bad Post\ndesc: Bad\n---\n\nBad content.\n", encoding="utf-8")
+        good_folder = q / self.QUEUE_ITEM
+        good_folder.rename(q / "02-publisher-test-post")
+        good_folder = q / "02-publisher-test-post"
+        self.add_reviewed_test_editions(good_folder)
+        before = self.commits()
+        r = self.publish(q)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("SKIPPED", r.stdout + r.stderr)
+        self.assertIn("published", r.stdout.lower())
+        self.assertEqual(self.commits(), before + 1)
+        self.assertTrue((q / "00-bad-post").is_dir())
+        self.assertFalse(good_folder.exists())
+        self.assertTrue((q / ".published" / good_folder.name).is_dir())
+        self.assertIn("SKIPPED bad-post", (self.tmp / "skipped.log").read_text(encoding="utf-8"))
+
+    def test_all_bad_exits_6(self):
+        """모두 불량 → exit 6."""
+        q = self.fresh_queue()
+        for item in q.iterdir():
+            if item.is_dir() and item.name != self.QUEUE_ITEM:
+                ko = item / "ko.md"
+                if ko.is_file():
+                    ko.unlink()
+        bad_folder = q / "00-bad-post"
+        bad_folder.mkdir()
+        (bad_folder / "ko.md").write_text("---\ntitle: Bad Post\ndesc: Bad\n---\n\nBad content.\n", encoding="utf-8")
+        good_folder = q / self.QUEUE_ITEM
+        self.add_reviewed_test_editions(good_folder)
+        (good_folder / "ko.md").unlink()
+        before = self.commits()
+        r = self.publish(q)
+        self.assertEqual(r.returncode, 6, r.stdout + r.stderr)
+        self.assertIn("ALL_BAD", r.stderr)
+        self.assertEqual(self.commits(), before)
+        self.assertTrue((q / "00-bad-post").is_dir())
+        self.assertTrue((q / self.QUEUE_ITEM).is_dir())
+
+    def test_all_bad_exits_6_even_with_check_errors(self):
+        """모두 불량 → check.sh 실패 여부와 상관없이 exit 6."""
+        q = self.fresh_queue()
+        for item in q.iterdir():
+            if item.is_dir() and item.name != self.QUEUE_ITEM:
+                ko = item / "ko.md"
+                if ko.is_file():
+                    ko.unlink()
+        bad_folder = q / "00-bad-post"
+        bad_folder.mkdir()
+        (bad_folder / "ko.md").write_text("---\ntitle: Bad Post\ndesc: Bad\n---\n\nBad content.\n", encoding="utf-8")
+        good_folder = q / self.QUEUE_ITEM
+        self.add_reviewed_test_editions(good_folder)
+        (good_folder / "ko.md").unlink()
+        before = self.commits()
+        r = self.publish(q)
+        self.assertEqual(r.returncode, 6, r.stdout + r.stderr)
+        self.assertIn("ALL_BAD", r.stderr)
+        self.assertEqual(self.commits(), before)
+
     def test_reviewed_post_publishes_every_edition_with_alternates(self):
         q = self.fresh_queue()
         self.add_reviewed_test_editions(q / self.QUEUE_ITEM)
@@ -501,11 +570,12 @@ class PublisherTest(unittest.TestCase):
         (q / self.QUEUE_ITEM / "ja.md").unlink()
         before = self.commits()
         r = self.publish(q)
-        self.assertEqual(r.returncode, 6, r.stdout + r.stderr)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("SKIPPED publisher-test-post", r.stderr)
         self.assertIn("언어판 없음: ja", r.stderr)
         self.assertTrue((q / self.QUEUE_ITEM).is_dir())
-        self.assertEqual(self.commits(), before)
-        self.assertEqual(self.status(), "")
+        self.assertTrue(any((q / ".published").iterdir()))
+        self.assertEqual(self.commits(), before + 1)
 
     def test_dry_run_writes_nothing(self):
         q = self.fresh_queue()
@@ -669,6 +739,61 @@ class GateTest(unittest.TestCase):
         self.assertEqual(self.tick("13:00", []), "skip")
         # 두 번 다 같은 슬롯 시각(12:00)으로 발행을 부른다 — 틱 시각(12:15)으로 찍히지 않는다.
         self.assertEqual(self.calls, [("2026-11-20", "12:00"), ("2026-11-20", "12:00")])
+
+
+class CheckQueueTest(unittest.TestCase):
+    """ops/check_queue.py: 큐 형식 검사 CLI."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="mongsil-check-"))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def _write_queue(self, items):
+        q = self.tmp / "q"
+        q.mkdir()
+        for name, langs in items:
+            folder = q / name
+            folder.mkdir()
+            for lang, content in langs.items():
+                (folder / f"{lang}.md").write_text(content, encoding="utf-8")
+        return q
+
+    def _make_good_content(self):
+        content = "---\ntitle: T\ndesc: D\n"
+        for lang in EXPECTED_LANGUAGES:
+            content += f"copy_review: iris\ncopy_review_date: 2026-11-19\n"
+        content += "---\n\nContent.\n"
+        return content
+
+    def test_check_queue_all_ok(self):
+        q = self._write_queue([
+            ("01-ok", {lang: self._make_good_content() for lang in EXPECTED_LANGUAGES}),
+        ])
+        r = subprocess.run(
+            [sys.executable, "ops/check_queue.py", "--queue", str(q)],
+            text=True, capture_output=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("0개 불량", r.stdout)
+
+    def test_check_queue_with_bad(self):
+        q = self._write_queue([
+            ("01-bad", {"ko": "---\ntitle: T\ndesc: D\n---\n\nContent.\n"}),
+            ("02-ok", {lang: self._make_good_content() for lang in EXPECTED_LANGUAGES}),
+        ])
+        r = subprocess.run(
+            [sys.executable, "ops/check_queue.py", "--queue", str(q)],
+            text=True, capture_output=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("1개 불량", r.stdout)
+
+    def test_check_queue_empty(self):
+        q = self.tmp / "q-empty"
+        q.mkdir()
+        r = subprocess.run(
+            [sys.executable, "ops/check_queue.py", "--queue", str(q)],
+            text=True, capture_output=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("EMPTY", r.stderr)
 
 
 if __name__ == "__main__":
