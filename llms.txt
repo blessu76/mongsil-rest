@@ -14,6 +14,7 @@
 - [Journal](https://mongsil.ipe.rest/en/journal/)
 - [Privacy Policy](https://mongsil.ipe.rest/en/privacy/)
 - [Terms of Use](https://mongsil.ipe.rest/en/terms/)
+- [Gentle notifications, at most once a day](https://mongsil.ipe.rest/en/journal/gentle-notifications/)
 - [The postcard album in the Collection](https://mongsil.ipe.rest/en/journal/the-postcard-album/)
 - [Decorate Mongsil's room](https://mongsil.ipe.rest/en/journal/decorating-the-room/)
 - [Which care makes which Mongsil](https://mongsil.ipe.rest/en/journal/what-care-makes-which-mongsil/)
@@ -34,6 +35,7 @@
 - [저널](https://mongsil.ipe.rest/journal/)
 - [개인정보처리방침](https://mongsil.ipe.rest/privacy/)
 - [이용약관](https://mongsil.ipe.rest/terms/)
+- [알림은 조용히, 하루 한 번까지](https://mongsil.ipe.rest/journal/gentle-notifications/)
 - [도감 속 엽서첩](https://mongsil.ipe.rest/journal/the-postcard-album/)
 - [몽실이 방을 꾸며 줘요](https://mongsil.ipe.rest/journal/decorating-the-room/)
 - [어떤 돌봄이 어떤 모습이 될까요](https://mongsil.ipe.rest/journal/what-care-makes-which-mongsil/)
@@ -54,6 +56,7 @@
 - [ジャーナル](https://mongsil.ipe.rest/ja/journal/)
 - [プライバシーポリシー](https://mongsil.ipe.rest/ja/privacy/)
 - [利用規約](https://mongsil.ipe.rest/ja/terms/)
+- [通知はそっと、1日1回まで](https://mongsil.ipe.rest/ja/journal/gentle-notifications/)
 - [ずかんの中のはがき帳](https://mongsil.ipe.rest/ja/journal/the-postcard-album/)
 - [モンシルの部屋をもようがえ](https://mongsil.ipe.rest/ja/journal/decorating-the-room/)
 
@@ -64,6 +67,7 @@
 - [開發誌](https://mongsil.ipe.rest/zh-Hant/journal/)
 - [隱私權政策](https://mongsil.ipe.rest/zh-Hant/privacy/)
 - [使用條款](https://mongsil.ipe.rest/zh-Hant/terms/)
+- [通知很安靜，一天最多一次](https://mongsil.ipe.rest/zh-Hant/journal/gentle-notifications/)
 - [圖鑑裡的明信片冊](https://mongsil.ipe.rest/zh-Hant/journal/the-postcard-album/)
 - [幫 Mongsil 裝飾房間](https://mongsil.ipe.rest/zh-Hant/journal/decorating-the-room/)
 
@@ -74,6 +78,7 @@
 - [Diario](https://mongsil.ipe.rest/es/journal/)
 - [Política de privacidad](https://mongsil.ipe.rest/es/privacy/)
 - [Términos de uso](https://mongsil.ipe.rest/es/terms/)
+- [Notificaciones tranquilas, como mucho una al día](https://mongsil.ipe.rest/es/journal/gentle-notifications/)
 - [El álbum de postales de la Colección](https://mongsil.ipe.rest/es/journal/the-postcard-album/)
 - [Decora la habitación de Mongsil](https://mongsil.ipe.rest/es/journal/decorating-the-room/)
 
@@ -84,6 +89,7 @@
 - [Diário](https://mongsil.ipe.rest/pt-BR/journal/)
 - [Política de privacidade](https://mongsil.ipe.rest/pt-BR/privacy/)
 - [Termos de uso](https://mongsil.ipe.rest/pt-BR/terms/)
+- [Notificações tranquilas, no máximo uma por dia](https://mongsil.ipe.rest/pt-BR/journal/gentle-notifications/)
 - [O álbum de cartões da Coleção](https://mongsil.ipe.rest/pt-BR/journal/the-postcard-album/)
 - [Decore o quarto de Mongsil](https://mongsil.ipe.rest/pt-BR/journal/decorating-the-room/)
 
@@ -94,6 +100,7 @@
 - [Journal](https://mongsil.ipe.rest/fr/journal/)
 - [Politique de confidentialité](https://mongsil.ipe.rest/fr/privacy/)
 - [Conditions d’utilisation](https://mongsil.ipe.rest/fr/terms/)
+- [Des notifications discrètes, une par jour au plus](https://mongsil.ipe.rest/fr/journal/gentle-notifications/)
 - [L'album de cartes de la Collection](https://mongsil.ipe.rest/fr/journal/the-postcard-album/)
 - [Décorer la chambre de Mongsil](https://mongsil.ipe.rest/fr/journal/decorating-the-room/)
 
@@ -104,6 +111,7 @@
 - [Tagebuch](https://mongsil.ipe.rest/de/journal/)
 - [Datenschutzerklärung](https://mongsil.ipe.rest/de/privacy/)
 - [Nutzungsbedingungen](https://mongsil.ipe.rest/de/terms/)
+- [Leise Mitteilungen, höchstens einmal am Tag](https://mongsil.ipe.rest/de/journal/gentle-notifications/)
 - [Das Postkartenalbum in der Sammlung](https://mongsil.ipe.rest/de/journal/the-postcard-album/)
 - [Gestalte Mongsils Zimmer](https://mongsil.ipe.rest/de/journal/decorating-the-room/)
 
@@ -114,6 +122,7 @@
 - [Jurnal](https://mongsil.ipe.rest/id/journal/)
 - [Kebijakan Privasi](https://mongsil.ipe.rest/id/privacy/)
 - [Ketentuan Penggunaan](https://mongsil.ipe.rest/id/terms/)
+- [Notifikasi yang tenang, paling banyak sekali sehari](https://mongsil.ipe.rest/id/journal/gentle-notifications/)
 - [Album kartu pos di Koleksi](https://mongsil.ipe.rest/id/journal/the-postcard-album/)
 - [Hias kamar Mongsil](https://mongsil.ipe.rest/id/journal/decorating-the-room/)
 
@@ -124,6 +133,7 @@
 - [บันทึก](https://mongsil.ipe.rest/th/journal/)
 - [นโยบายความเป็นส่วนตัว](https://mongsil.ipe.rest/th/privacy/)
 - [ข้อกำหนดการใช้งาน](https://mongsil.ipe.rest/th/terms/)
+- [การแจ้งเตือนแบบเงียบ ๆ วันละไม่เกินหนึ่งครั้ง](https://mongsil.ipe.rest/th/journal/gentle-notifications/)
 - [สมุดโปสการ์ดในสมุดภาพ](https://mongsil.ipe.rest/th/journal/the-postcard-album/)
 - [แต่งห้องให้ Mongsil](https://mongsil.ipe.rest/th/journal/decorating-the-room/)
 
@@ -134,6 +144,7 @@
 - [Nhật ký](https://mongsil.ipe.rest/vi/journal/)
 - [Chính sách quyền riêng tư](https://mongsil.ipe.rest/vi/privacy/)
 - [Điều khoản sử dụng](https://mongsil.ipe.rest/vi/terms/)
+- [Thông báo nhẹ nhàng, tối đa một lần mỗi ngày](https://mongsil.ipe.rest/vi/journal/gentle-notifications/)
 - [Album bưu thiếp trong Bộ sưu tập](https://mongsil.ipe.rest/vi/journal/the-postcard-album/)
 - [Trang trí phòng cho Mongsil](https://mongsil.ipe.rest/vi/journal/decorating-the-room/)
 
@@ -144,5 +155,6 @@
 - [Günlük](https://mongsil.ipe.rest/tr/journal/)
 - [Gizlilik Politikası](https://mongsil.ipe.rest/tr/privacy/)
 - [Kullanım Koşulları](https://mongsil.ipe.rest/tr/terms/)
+- [Sessiz bildirimler, günde en fazla bir kez](https://mongsil.ipe.rest/tr/journal/gentle-notifications/)
 - [Koleksiyondaki kartpostal albümü](https://mongsil.ipe.rest/tr/journal/the-postcard-album/)
 - [Mongsil'in odasını süsle](https://mongsil.ipe.rest/tr/journal/decorating-the-room/)
