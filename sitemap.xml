@@ -81,6 +81,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
   </url>
   <url>
+    <loc>https://mongsil.ipe.rest/en/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+  </url>
+  <url>
     <loc>https://mongsil.ipe.rest/en/journal/finding-your-language/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/finding-your-language/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/finding-your-language/"/>
@@ -443,6 +459,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
+  </url>
+  <url>
+    <loc>https://mongsil.ipe.rest/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
   </url>
   <url>
     <loc>https://mongsil.ipe.rest/journal/finding-your-language/</loc>
@@ -809,6 +841,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
   </url>
   <url>
+    <loc>https://mongsil.ipe.rest/ja/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+  </url>
+  <url>
     <loc>https://mongsil.ipe.rest/ja/journal/finding-your-language/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/finding-your-language/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/finding-your-language/"/>
@@ -1111,6 +1159,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
+  </url>
+  <url>
+    <loc>https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
   </url>
   <url>
     <loc>https://mongsil.ipe.rest/zh-Hant/journal/finding-your-language/</loc>
@@ -1417,6 +1481,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
   </url>
   <url>
+    <loc>https://mongsil.ipe.rest/es/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+  </url>
+  <url>
     <loc>https://mongsil.ipe.rest/es/journal/finding-your-language/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/finding-your-language/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/finding-your-language/"/>
@@ -1719,6 +1799,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
+  </url>
+  <url>
+    <loc>https://mongsil.ipe.rest/pt-BR/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
   </url>
   <url>
     <loc>https://mongsil.ipe.rest/pt-BR/journal/finding-your-language/</loc>
@@ -2025,6 +2121,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
   </url>
   <url>
+    <loc>https://mongsil.ipe.rest/fr/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+  </url>
+  <url>
     <loc>https://mongsil.ipe.rest/fr/journal/finding-your-language/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/finding-your-language/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/finding-your-language/"/>
@@ -2327,6 +2439,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
+  </url>
+  <url>
+    <loc>https://mongsil.ipe.rest/de/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
   </url>
   <url>
     <loc>https://mongsil.ipe.rest/de/journal/finding-your-language/</loc>
@@ -2633,6 +2761,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
   </url>
   <url>
+    <loc>https://mongsil.ipe.rest/id/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+  </url>
+  <url>
     <loc>https://mongsil.ipe.rest/id/journal/finding-your-language/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/finding-your-language/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/finding-your-language/"/>
@@ -2935,6 +3079,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
+  </url>
+  <url>
+    <loc>https://mongsil.ipe.rest/th/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
   </url>
   <url>
     <loc>https://mongsil.ipe.rest/th/journal/finding-your-language/</loc>
@@ -3241,6 +3401,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
   </url>
   <url>
+    <loc>https://mongsil.ipe.rest/vi/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+  </url>
+  <url>
     <loc>https://mongsil.ipe.rest/vi/journal/finding-your-language/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/finding-your-language/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/finding-your-language/"/>
@@ -3543,6 +3719,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/"/>
+  </url>
+  <url>
+    <loc>https://mongsil.ipe.rest/tr/journal/eight-stars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mongsil.ipe.rest/en/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mongsil.ipe.rest/ja/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mongsil.ipe.rest/zh-Hant/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mongsil.ipe.rest/es/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mongsil.ipe.rest/pt-BR/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mongsil.ipe.rest/fr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mongsil.ipe.rest/de/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mongsil.ipe.rest/id/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://mongsil.ipe.rest/th/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mongsil.ipe.rest/vi/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mongsil.ipe.rest/tr/journal/eight-stars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mongsil.ipe.rest/journal/eight-stars/"/>
   </url>
   <url>
     <loc>https://mongsil.ipe.rest/tr/journal/finding-your-language/</loc>
